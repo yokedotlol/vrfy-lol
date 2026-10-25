@@ -24,9 +24,9 @@ Free tier: 250/month, 10/day. Platform key is self-capped at 8/day to leave head
 
 Apple Hide My Email, SimpleLogin, Addy.io, Firefox Relay, DuckDuckGo — these set `privacy_relay: true` without setting `disposable: true`. They're legitimate relay services, not throwaway addresses. The `action` will be `allow` or `verify`, not `block`.
 
-## 6. FakeFilter is API-only
+## 6. FakeFilter is bundled (BSD-3-Clause)
 
-FakeFilter has no license on their repo. The disposable domain list is from CC0/MIT sources only (141K+ domains). FakeFilter data is consumed via API at runtime only — never bundled.
+Bundled datasets are CC0/ISC/MIT/BSD-licensed only — including FakeFilter (BSD-3-Clause), which ships in the bundled disposable list (see `src/data/disposable.ts` header for sources and licenses). An earlier note claimed FakeFilter was API-consumption only and unlicensed; both were wrong.
 
 ## 7. Service bindings are optional
 
@@ -34,7 +34,7 @@ Both `EXTENDED_VALIDATION` and `YOKE` bindings are optional. The worker detects 
 
 ## 8. PoW challenges are stateless
 
-PoW uses HMAC-SHA256 with a server-side secret, 5-minute time buckets, and IP binding. No nonce storage — the server can verify a solution without database state. The nonce-freshness check prevents replay within a bucket window.
+PoW uses HMAC-SHA256 with a server-side secret, 5-minute time buckets, and IP binding. Challenges are stateless — the server can verify a solution without database state — but spent nonces are kept in Durable Object memory for 10 minutes for replay protection. The nonce-freshness check prevents replay within a bucket window.
 
 ## 9. SPA is server-rendered
 

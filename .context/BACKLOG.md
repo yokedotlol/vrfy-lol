@@ -17,11 +17,11 @@
 
 - [x] **Rate limit headers incomplete** — `rateLimitHeaders()` is a placeholder in some paths; should return actual X-RateLimit-* headers from DO response
 - [x] **No test suite** — tests exist and pass (`bun test`)
-- [ ] **Package version mismatch** — `package.json` says `0.1.0`, git tag is `v1.0.0` (intentional: Worker package is private)
+- [x] **Package version mismatch** — resolved: `package.json` and STATE now say `1.0.0`, matching git tag `v1.0.0`
 
 ## Future Signals
 
-- [ ] **DANE TLSA validation** — DNSSEC-based cert pinning for MX hosts (requires MX lookup + TLSA query)
+- [x] **DANE TLSA validation** — implemented: `security.dane_tlsa` is counted among the 28 base signals in `src/validate.ts`
 - [ ] **Sender Score / Talos reputation** — additional domain reputation sources
 - [ ] **Catch-all vs reject verification** — heuristic analysis of domain's catch-all behavior
 

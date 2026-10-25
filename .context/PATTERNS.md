@@ -60,12 +60,12 @@ Key principle: **bindings are always optional**. Every binding call has a `try/c
 ## Rate Limiting (`rate-limiter.ts`)
 
 Durable Object-based, two windows:
-- 10 requests/hour (sliding window)
-- 50 requests/day (sliding window)
+- 10 requests/hour (fixed window)
+- 50 requests/day (fixed window)
 
 Batch requests (`POST /batch`, up to 20 emails) count as 1 request. vrfy is the family exception: cache hits do NOT bypass rate limiting (otherwise cached results would be free rides on another user's PoW).
 
-When rate limited, clients can solve a PoW challenge to bypass. The PoW system is stateless (HMAC-based, no nonce storage).
+When rate limited, clients can solve a PoW challenge to bypass. PoW challenges are stateless (HMAC-based); spent nonces are held in Durable Object memory for 10 minutes for replay protection.
 
 ## Caching Strategy
 
@@ -81,7 +81,7 @@ Domain cache keys never contain email addresses or raw domains (`domain:{hmac}`)
 ## SPA Rendering (`spa.ts`)
 
 Server-side HTML generation — no client-side framework. The `renderPage()` function returns complete HTML with:
-- CSP with nonce (no inline scripts)
+- CSP with nonce (inline scripts only with a nonce)
 - Embedded CSS (family design tokens)
 - JS for interactivity (API calls, results rendering)
 
@@ -92,7 +92,7 @@ Static page paths are in the `SPA_PATHS` set in `index.ts`.
 - **No email addresses in KV keys.** Domain-only for domain cache. HMAC for extended cache.
 - **No `as any`.** TypeScript strict mode, no escape hatches.
 - **No SMTP connections.** This is the product identity. DNS-only analysis.
-- **No bundling unlicensed data.** CC0/MIT datasets only. FakeFilter is API-consumption only.
+- **No bundling unlicensed data.** Bundled datasets are CC0/ISC/MIT/BSD-licensed only — including FakeFilter (BSD-3-Clause), which ships in the bundled disposable list (see `src/data/disposable.ts` header for sources and licenses).
 - **No secrets in code or wrangler.toml.** Use `wrangler secret put`.
 - **No bare `fetch()` without timeout.** Always use AbortSignal.timeout().
 - **No hardcoded service binding URLs.** Check if binding exists, fall back gracefully.

@@ -1111,7 +1111,7 @@ function docsPage(): string {
 <p>Need more? Solve a proof-of-work challenge (SHA-256 hashcash, difficulty 20, ~2–8s CPU) and include the solution in your request. Unlimited with valid PoW. <a href="/pow">Full PoW protocol docs →</a></p>
 
 <h2>Cross-origin</h2>
-<p>Full CORS support. <code>Access-Control-Allow-Origin: *</code> on all responses.</p>
+<p>Full CORS support. <code>Access-Control-Allow-Origin: *</code> on all API responses.</p>
 
 <h2>Privacy</h2>
 <p>Email validation uses <code>POST /</code> exclusively — an email submitted in a GET path returns 405. Email addresses never appear in URLs, server logs, CDN analytics, or browser history. Raw email addresses are never stored: the extended validation cache is keyed by <code>HMAC-SHA256</code> (30d, <code>extended:{hmac}</code>) and the domain-level cache is keyed the same way (7d, <code>domain:{hmac}</code>). No accounts, no tracking. Proof-of-work replaces API keys. You can always self-host if you need privacy. See <a href="/privacy">/privacy</a> for the full policy.</p>
