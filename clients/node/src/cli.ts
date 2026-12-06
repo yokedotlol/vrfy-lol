@@ -29,6 +29,9 @@ async function main(): Promise<void> {
   if (args.includes('--help') || args.includes('-h') || args.length === 0) {
     console.log(`vrfy — email validation, no SMTP probes
 
+Emails are sent to the vrfy.lol API for validation (POST only).
+Use --url to point at a self-hosted instance.
+
 Usage:
   vrfy <email> [email...]       Validate email(s)
   vrfy --batch <file>           Validate from file (one per line)

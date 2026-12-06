@@ -31,7 +31,7 @@ RED = "\033[38;5;203m" if _TTY else ""
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="vrfy",
-        description="Email validation — no SMTP probes, no API keys",
+        description="Email validation — addresses are sent to the vrfy.lol API (POST only; use --url for a self-hosted instance). No SMTP probes, no API keys",
         epilog="https://vrfy.lol",
     )
     parser.add_argument("emails", nargs="*", help="Email address(es) to validate, or '-' for stdin")

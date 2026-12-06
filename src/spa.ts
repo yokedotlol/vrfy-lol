@@ -1142,6 +1142,7 @@ function privacyPage(): string {
 </ul>
 
 <h3>Third-party lookups</h3>
+<p>Core validation sends only the email's domain (never the full address) to Cloudflare's DNS-over-HTTPS resolver for DNS checks and to public RDAP registries for domain registration data.</p>
 <p>Extended validation checks whether an email address has a public presence across identity, cryptographic key, and reputation services. It runs automatically on full (non-quick) validations when the extended module is bound — use <code>quick: true</code> to skip it. The email address (or a one-way hash of it) may be sent to third-party APIs for lookup.</p>
 <ul>
 <li><strong>Hash-only services</strong> — some lookups use only a cryptographic hash (MD5 or SHA-256) of the email, never the raw address (e.g., avatar services, DNS-based key discovery).</li>

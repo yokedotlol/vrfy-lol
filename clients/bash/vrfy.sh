@@ -44,6 +44,9 @@ usage() {
   cat <<'EOF'
 vrfy — email validation, no SMTP probes
 
+Emails are sent to the vrfy.lol API for validation (POST only).
+Use --url or VRFY_URL to point at a self-hosted instance.
+
 Usage:
   vrfy.sh <email> [email...]    Validate email(s)
   vrfy.sh --batch <file>        Validate from file (one per line)
