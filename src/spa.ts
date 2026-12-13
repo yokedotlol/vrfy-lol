@@ -1114,7 +1114,7 @@ function docsPage(): string {
 <p>Full CORS support. <code>Access-Control-Allow-Origin: *</code> on all API responses.</p>
 
 <h2>Privacy</h2>
-<p>Email validation uses <code>POST /</code> exclusively — an email submitted in a GET path returns 405. Email addresses never appear in URLs, server logs, CDN analytics, or browser history. Raw email addresses are never stored: the extended validation cache is keyed by <code>HMAC-SHA256</code> (30d, <code>extended:{hmac}</code>) and the domain-level cache is keyed the same way (7d, <code>domain:{hmac}</code>). No accounts, no tracking. Proof-of-work replaces API keys. You can always self-host if you need privacy. See <a href="/privacy">/privacy</a> for the full policy.</p>
+<p>Email validation uses <code>POST /</code> exclusively — an email submitted in a GET path returns 405. Email addresses never appear in URLs, server logs, CDN analytics, or browser history. Raw email addresses are never stored: the extended validation cache is keyed by <code>HMAC-SHA256</code> (30d, <code>extended:{hmac}</code>) and the domain-level cache is keyed the same way (7d, <code>domain:{hmac}</code>). On full validations, only the email's domain (never the full address) is sent to yoke.lol via a service binding for email-authentication and DNSSEC signals. No accounts, no tracking. Proof-of-work replaces API keys. You can always self-host if you need privacy. See <a href="/privacy">/privacy</a> for the full policy.</p>
 
 <h2>Family links</h2>
 <ul>
@@ -1142,7 +1142,7 @@ function privacyPage(): string {
 </ul>
 
 <h3>Third-party lookups</h3>
-<p>Core validation sends only the email's domain (never the full address) to Cloudflare's DNS-over-HTTPS resolver for DNS checks and to public RDAP registries for domain registration data.</p>
+<p>Core validation sends only the email's domain (never the full address) to Cloudflare's DNS-over-HTTPS resolver for DNS checks and to public RDAP registries for domain registration data. On full (non-quick) validations with no cached domain result, the domain is also sent to yoke.lol via a Cloudflare service binding for email-authentication and DNSSEC signals — only the domain, never the full address.</p>
 <p>Extended validation checks whether an email address has a public presence across identity, cryptographic key, and reputation services. It runs automatically on full (non-quick) validations when the extended module is bound — use <code>quick: true</code> to skip it. The email address (or a one-way hash of it) may be sent to third-party APIs for lookup.</p>
 <ul>
 <li><strong>Hash-only services</strong> — some lookups use only a cryptographic hash (MD5 or SHA-256) of the email, never the raw address (e.g., avatar services, DNS-based key discovery).</li>
